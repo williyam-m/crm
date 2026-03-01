@@ -119,7 +119,7 @@ dispatch_activity(
 
 ## Frontend Usage
 
-```typescript
+```javascript
 import { useWebSocket } from '@/shared/hooks';
 
 function NotificationBell() {

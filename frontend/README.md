@@ -1,11 +1,11 @@
 # CRM Frontend
 
-React + TypeScript SPA for the CRM Platform.
+React SPA for the CRM Platform.
 
 ## Tech Stack
 
 - **React 18** — UI library
-- **TypeScript** — Type safety
+- **JavaScript (ES2020+)** — Language
 - **Vite** — Fast build tool
 - **Tailwind CSS** — Utility-first CSS
 - **Zustand** — Client state management
@@ -38,15 +38,14 @@ The dev server runs at `http://localhost:3000` and proxies API requests to the b
 
 ```
 src/
-├── main.tsx            # Entry point (providers, QueryClient, Router)
-├── App.tsx             # Root component with route definitions
+├── main.jsx            # Entry point (providers, QueryClient, Router)
+├── App.jsx             # Root component with route definitions
 ├── index.css           # Global styles (Tailwind directives)
 │
 ├── core/               # Core infrastructure
-│   ├── api/client.ts   # Axios instance with JWT interceptors
+│   ├── api/client.js   # Axios instance with JWT interceptors
 │   ├── config/         # Environment configuration (API URL, WS URL)
-│   ├── stores/         # Zustand stores (auth, UI, notifications)
-│   └── types/          # TypeScript type definitions
+│   └── stores/         # Zustand stores (auth, UI, notifications)
 │
 ├── shared/             # Reusable across all modules
 │   ├── components/     # UI components (Button, DataTable, Modal, etc.)
@@ -54,10 +53,10 @@ src/
 │   └── utils/          # Formatting helpers (date, currency, status)
 │
 ├── layouts/            # Application layouts
-│   ├── AppLayout.tsx   # Authenticated app shell (sidebar + topbar)
-│   ├── AuthLayout.tsx  # Login/Register layout
-│   ├── Sidebar.tsx     # Navigation sidebar
-│   └── Topbar.tsx      # Top navigation bar
+│   ├── AppLayout.jsx   # Authenticated app shell (sidebar + topbar)
+│   ├── AuthLayout.jsx  # Login/Register layout
+│   ├── Sidebar.jsx     # Navigation sidebar
+│   └── Topbar.jsx      # Top navigation bar
 │
 ├── pages/              # Module pages (lazy-loaded)
 │   ├── auth/           # Login, Register
@@ -79,7 +78,7 @@ src/
 ## Key Patterns
 
 ### API Client
-The API client (`core/api/client.ts`) is an Axios instance that:
+The API client (`core/api/client.js`) is an Axios instance that:
 - Automatically attaches JWT access tokens to requests
 - Handles 401 errors by refreshing the token
 - Queues failed requests during token refresh

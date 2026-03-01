@@ -1,6 +1,6 @@
 # 🏢 CRM SaaS Platform
 
-A **production-grade, modular, scalable, multi-tenant CRM SaaS platform** built with Django (Python) backend and React (TypeScript) frontend. Designed with API-first clean architecture, dynamic configuration, RBAC, real-time WebSocket, Redis caching, PostgreSQL, and full documentation.
+A **production-grade, modular, scalable, multi-tenant CRM SaaS platform** built with Django (Python) backend and React (JavaScript) frontend. Designed with API-first clean architecture, dynamic configuration, RBAC, real-time WebSocket, Redis caching, PostgreSQL, and full documentation.
 
 > **All configuration (CRM name, modules, fields, roles, pipeline stages, etc.) is DB/config-driven — no hardcoded values.**
 
@@ -32,7 +32,7 @@ A **production-grade, modular, scalable, multi-tenant CRM SaaS platform** built 
 │                        CLIENTS                                   │
 │  ┌──────────────────┐  ┌──────────────────┐  ┌────────────────┐ │
 │  │  React SPA       │  │  Mobile App      │  │  3rd Party     │ │
-│  │  (TypeScript)    │  │  (Future)        │  │  Integrations  │ │
+│  │  (JavaScript)    │  │  (Future)        │  │  Integrations  │ │
 │  └────────┬─────────┘  └────────┬─────────┘  └───────┬────────┘ │
 └───────────┼──────────────────────┼─────────────────────┼─────────┘
             │ HTTPS/WSS           │                      │
@@ -122,7 +122,7 @@ A **production-grade, modular, scalable, multi-tenant CRM SaaS platform** built 
 | Technology | Purpose |
 |-----------|---------|
 | **React 18** | UI library |
-| **TypeScript** | Type safety |
+| **JavaScript (ES2020+)** | Language |
 | **Vite** | Build tool |
 | **Tailwind CSS** | Styling |
 | **Zustand** | State management |
@@ -255,18 +255,16 @@ crm/
 ├── frontend/                       # React Frontend
 │   ├── Dockerfile
 │   ├── package.json
-│   ├── vite.config.ts
-│   ├── tsconfig.json
+│   ├── vite.config.js
 │   ├── tailwind.config.js
 │   ├── index.html
 │   └── src/
-│       ├── main.tsx                # Entry point
-│       ├── App.tsx                 # Router + providers
+│       ├── main.jsx                # Entry point
+│       ├── App.jsx                 # Router + providers
 │       ├── core/
-│       │   ├── api/client.ts       # Axios instance + JWT interceptors
-│       │   ├── config/index.ts     # Environment configuration
-│       │   ├── stores/             # Zustand stores (auth, UI, notifications)
-│       │   └── types/index.ts      # TypeScript domain types
+│       │   ├── api/client.js       # Axios instance + JWT interceptors
+│       │   ├── config/index.js     # Environment configuration
+│       │   └── stores/             # Zustand stores (auth, UI, notifications)
 │       ├── shared/
 │       │   ├── components/         # Reusable UI components
 │       │   ├── hooks/              # Custom hooks (CRUD, WebSocket, debounce)
@@ -535,11 +533,12 @@ module_name/
 - **Shared components** are generic and reusable
 - **Pages** are module-specific and lazy-loaded
 - **Route guards** protect authenticated routes
+- **Zod schemas** for runtime validation on forms
 
 ### Folder Structure
 ```
 src/
-├── core/           # Config, API client, stores, types
+├── core/           # Config, API client, stores
 ├── shared/         # Reusable components, hooks, utils
 ├── layouts/        # App shell (sidebar, topbar)
 ├── pages/          # Module pages (lazy-loaded)
