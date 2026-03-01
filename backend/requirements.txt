@@ -1,0 +1,38 @@
+# Core
+Django>=5.1,<7.0
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+
+# Auth
+django-allauth>=65.0
+dj-rest-auth>=7.0
+social-auth-app-django>=5.4
+social-auth-core>=4.5
+
+# API
+django-cors-headers>=4.4
+django-filter>=25.0
+
+# Async / Realtime
+channels>=4.0
+channels-redis>=4.2
+
+# Task Queue
+celery>=5.4
+redis>=5.0
+
+# Caching
+django-redis>=5.4
+
+# Database
+psycopg2-binary>=2.9
+
+# Static / Media
+Pillow>=10.0
+whitenoise>=6.7
+
+# Server
+gunicorn>=22.0
+
+# Utils
+python-decouple>=3.8

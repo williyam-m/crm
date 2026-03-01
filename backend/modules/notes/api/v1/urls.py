@@ -1,0 +1,7 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from modules.notes.api.v1.views import NoteViewSet
+
+router = DefaultRouter()
+router.register(r"", NoteViewSet, basename="notes")
+urlpatterns = [path("", include(router.urls))]
